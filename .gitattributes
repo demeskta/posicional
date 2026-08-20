@@ -1,0 +1,8 @@
+# Normaliza a quebra de linha: LF no repositório, nativo na máquina de quem clona.
+# Sem isso, arquivo criado no Windows chega no runner Linux do CI com CRLF e
+# script de shell quebra com "bad interpreter: /bin/bash^M".
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
