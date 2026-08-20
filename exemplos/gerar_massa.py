@@ -7,6 +7,7 @@ verdade: ele tem nome, documento e valor de gente real. Massa sintética que
 respeita o layout resolve — dá para desenvolver, testar e demonstrar sem
 carregar dado de ninguém.
 """
+
 from __future__ import annotations
 
 import random
@@ -30,16 +31,21 @@ def main() -> None:
     for i in range(1, quantidade + 1):
         valor = Decimal(random.randrange(5_000, 500_000)) / 100
         pago = valor if random.random() > 0.2 else Decimal("0.00")
-        print(escrever_linha(layout, {
-            "agencia": random.randrange(1, 9999),
-            "conta": random.randrange(1, 10**9),
-            "nosso_numero": f"{i:015d}",
-            "documento": f"DOC{i:06d}",
-            "nome_sacado": random.choice(NOMES),
-            "valor_titulo": valor,
-            "valor_pago": pago,
-            "data_ocorrencia": hoje - timedelta(days=random.randrange(0, 30)),
-        }))
+        print(
+            escrever_linha(
+                layout,
+                {
+                    "agencia": random.randrange(1, 9999),
+                    "conta": random.randrange(1, 10**9),
+                    "nosso_numero": f"{i:015d}",
+                    "documento": f"DOC{i:06d}",
+                    "nome_sacado": random.choice(NOMES),
+                    "valor_titulo": valor,
+                    "valor_pago": pago,
+                    "data_ocorrencia": hoje - timedelta(days=random.randrange(0, 30)),
+                },
+            )
+        )
 
 
 if __name__ == "__main__":

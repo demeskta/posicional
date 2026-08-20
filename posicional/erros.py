@@ -4,6 +4,7 @@ Todo erro carrega onde aconteceu — linha e campo — porque arquivo posicional
 quebra em um campo específico de uma linha específica, e a mensagem "erro ao
 converter" sem coordenada não ajuda ninguém às duas da manhã.
 """
+
 from __future__ import annotations
 
 
@@ -34,6 +35,4 @@ class LarguraIncorreta(ErroPosicional):
         self.esperada = esperada
         self.encontrada = encontrada
         self.linha = linha
-        super().__init__(
-            f"linha {linha}: esperava {esperada} caracteres, encontrou {encontrada}"
-        )
+        super().__init__(f"linha {linha}: esperava {esperada} caracteres, encontrou {encontrada}")

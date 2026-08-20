@@ -4,10 +4,12 @@ A tese da biblioteca está aqui. Layout é *dado*, não código. Quando a
 processadora move um campo três posições para a direita, você edita um JSON —
 não sai caçando fatia de string espalhada por um parser de mil linhas.
 """
+
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 from typing import Any, Literal
 
@@ -46,7 +48,7 @@ class Campo:
             )
 
     @classmethod
-    def de_posicao_1(cls, nome: str, de: int, ate: int, **kw: Any) -> "Campo":
+    def de_posicao_1(cls, nome: str, de: int, ate: int, **kw: Any) -> Campo:
         """Cria a partir da notação 1-based e inclusiva das especificações."""
         return cls(nome=nome, inicio=de - 1, fim=ate, **kw)
 
@@ -86,7 +88,7 @@ class Layout:
         # Sobreposição quase sempre é erro de digitação na conversão da
         # especificação. Melhor descobrir aqui do que com dado trocado em produção.
         ordenados = sorted(self.campos, key=lambda c: c.inicio)
-        for anterior, seguinte in zip(ordenados, ordenados[1:]):
+        for anterior, seguinte in pairwise(ordenados):
             if seguinte.inicio < anterior.fim:
                 raise LayoutInvalido(
                     f"layout {self.nome!r}: {anterior.nome!r} [{anterior.inicio}:{anterior.fim}] "

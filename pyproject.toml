@@ -21,8 +21,26 @@ dev = ["pytest>=8.0"]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
+[project.urls]
+Repositorio = "https://github.com/demeskta/posicional"
+Changelog = "https://github.com/demeskta/posicional/blob/main/CHANGELOG.md"
+
 [tool.setuptools.packages.find]
 include = ["posicional*"]
 
+[tool.setuptools.package-data]
+posicional = ["py.typed"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"exemplos/*" = ["E402"]  # sys.path ajustado antes do import, de proposito

@@ -4,11 +4,13 @@ Serve para gerar arquivo de envio e, principalmente, para gerar massa de teste.
 Poder fabricar um arquivo sintético que respeita o layout é o que permite
 desenvolver e demonstrar sem tocar em dado de pessoa real.
 """
+
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import date
 from decimal import Decimal
-from typing import Any, Iterable
+from typing import Any
 
 from .erros import ErroDeCampo
 from .layout import Campo, Layout
@@ -36,9 +38,7 @@ def formatar_campo(campo: Campo, valor: Any) -> str:
         raise ErroDeCampo(campo.nome, str(valor), f"tipo desconhecido: {campo.tipo}")
 
     if len(texto) > campo.largura:
-        raise ErroDeCampo(
-            campo.nome, texto, f"não cabe em {campo.largura} posições"
-        )
+        raise ErroDeCampo(campo.nome, texto, f"não cabe em {campo.largura} posições")
     return texto.rjust(campo.largura, "0")
 
 
@@ -48,7 +48,7 @@ def escrever_linha(layout: Layout, registro: dict[str, Any], preenchimento: str 
 
     for campo in layout.campos:
         texto = formatar_campo(campo, registro.get(campo.nome))
-        linha[campo.inicio:campo.fim] = list(texto)
+        linha[campo.inicio : campo.fim] = list(texto)
 
     # O discriminador vem depois dos campos, de propósito. O tipo de registro
     # costuma ser também um campo declarado no layout; se o chamador não passar

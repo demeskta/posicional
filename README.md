@@ -1,5 +1,9 @@
 # posicional
 
+[![CI](https://github.com/demeskta/posicional/actions/workflows/ci.yml/badge.svg)](https://github.com/demeskta/posicional/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](./LICENSE)
+
 Leitura e escrita de **arquivos de largura fixa** — CNAB, retorno de processadora, extrato de
 folha, integração com mainframe — a partir de um layout declarativo.
 

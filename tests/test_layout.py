@@ -45,19 +45,24 @@ def test_layout_aponta_lacunas():
 
 def test_discriminador_roteia_a_linha():
     detalhe = Layout(
-        "detalhe", largura=5, campos=(Campo("x", 1, 5),),
-        discriminador=(0, 1), valor_discriminador="1",
+        "detalhe",
+        largura=5,
+        campos=(Campo("x", 1, 5),),
+        discriminador=(0, 1),
+        valor_discriminador="1",
     )
     assert detalhe.casa_com("1ABCD")
     assert not detalhe.casa_com("9ABCD")
 
 
 def test_layout_de_dict_com_base_1():
-    layout = layout_de_dict({
-        "nome": "exemplo",
-        "largura": 20,
-        "base_1": True,
-        "campos": [{"nome": "codigo", "de": 1, "ate": 5, "tipo": "num"}],
-    })
+    layout = layout_de_dict(
+        {
+            "nome": "exemplo",
+            "largura": 20,
+            "base_1": True,
+            "campos": [{"nome": "codigo", "de": 1, "ate": 5, "tipo": "num"}],
+        }
+    )
     assert layout.campos[0].inicio == 0
     assert layout.campos[0].fim == 5

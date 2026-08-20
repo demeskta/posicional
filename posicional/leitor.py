@@ -1,10 +1,12 @@
 """Leitura: transforma linha de largura fixa em dicionário tipado."""
+
 from __future__ import annotations
 
-from datetime import date, datetime
+from collections.abc import Iterable, Iterator
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any
 
 from .erros import ErroDeCampo, LarguraIncorreta
 from .layout import Campo, Layout
@@ -57,7 +59,7 @@ def ler_linha(layout: Layout, linha: str, linha_num: int | None = None) -> dict[
         raise LarguraIncorreta(layout.largura, len(linha), linha_num or 0)
 
     return {
-        campo.nome: converter(campo, linha[campo.inicio:campo.fim], linha_num)
+        campo.nome: converter(campo, linha[campo.inicio : campo.fim], linha_num)
         for campo in layout.campos
     }
 

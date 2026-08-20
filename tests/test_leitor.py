@@ -4,7 +4,12 @@ from decimal import Decimal
 import pytest
 
 from posicional import (
-    Campo, ErroDeCampo, LarguraIncorreta, Layout, ler, ler_linha,
+    Campo,
+    ErroDeCampo,
+    LarguraIncorreta,
+    Layout,
+    ler,
+    ler_linha,
 )
 
 LAYOUT = Layout(
@@ -70,8 +75,11 @@ def test_campo_obrigatorio_vazio():
 
 def test_ler_roteia_por_discriminador():
     header = Layout(
-        "header", largura=40, campos=(Campo("nome_arquivo", 1, 20),),
-        discriminador=(0, 1), valor_discriminador="0",
+        "header",
+        largura=40,
+        campos=(Campo("nome_arquivo", 1, 20),),
+        discriminador=(0, 1),
+        valor_discriminador="0",
     )
     linhas = [
         "0" + "ARQUIVO TESTE      " + " " * 20,
