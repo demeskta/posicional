@@ -1,0 +1,28 @@
+[project]
+name = "posicional"
+version = "0.1.0"
+description = "Leitura e escrita de arquivos de largura fixa a partir de layout declarativo"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Victor Mesquita", email = "victoromesquita@gmail.com" }]
+keywords = ["cnab", "largura-fixa", "posicional", "flat-file", "parser"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Office/Business :: Financial",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["posicional*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

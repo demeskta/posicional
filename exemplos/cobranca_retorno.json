@@ -1,0 +1,19 @@
+{
+  "nome": "detalhe_cobranca",
+  "descricao": "Registro de detalhe de um retorno de cobrança fictício, no espírito do CNAB 400. Serve de exemplo: as posições não correspondem a nenhum layout real de banco.",
+  "largura": 120,
+  "base_1": true,
+  "discriminador": [0, 1],
+  "valor_discriminador": "1",
+  "campos": [
+    { "nome": "tipo_registro",   "de": 1,   "ate": 1,   "tipo": "texto",   "descricao": "1 = detalhe" },
+    { "nome": "agencia",         "de": 2,   "ate": 6,   "tipo": "num",     "obrigatorio": true },
+    { "nome": "conta",           "de": 7,   "ate": 18,  "tipo": "num",     "obrigatorio": true },
+    { "nome": "nosso_numero",    "de": 19,  "ate": 33,  "tipo": "texto",   "obrigatorio": true },
+    { "nome": "documento",       "de": 34,  "ate": 48,  "tipo": "texto" },
+    { "nome": "nome_sacado",     "de": 49,  "ate": 88,  "tipo": "texto",   "sensivel": true },
+    { "nome": "valor_titulo",    "de": 89,  "ate": 101, "tipo": "decimal", "decimais": 2 },
+    { "nome": "valor_pago",      "de": 102, "ate": 112, "tipo": "decimal", "decimais": 2 },
+    { "nome": "data_ocorrencia", "de": 113, "ate": 120, "tipo": "data",    "formato_data": "%d%m%Y" }
+  ]
+}
